@@ -1,9 +1,32 @@
-:root { --max:1520px; --gutter:clamp(1.25rem, 4vw, 5rem); }
+
+@font-face {
+  font-family: "Lora";
+  src: url("../assets/fonts/lora-v37-cyrillic_latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("../assets/fonts/lora-v37-cyrillic_latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("../assets/fonts/lora-v37-cyrillic_latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --max:1520px; --gutter:clamp(1.25rem, 4vw, 5rem); --font: "Lora", Georgia, serif; }
 /* 1. Ніч і золото — поточна, за замовчуванням */
 :root {
   --bg:#121212; --surface:#1a1a1a; --text:#e0e0e0;
   --muted:#9e9e9e; --line:#2c2c2c; --accent:#B99A60;
-  --wax:var(--text); --wax-stroke:none;
+  --wax:var(--text); --wax-stroke:none; 
+  
 }
 /* 2. Графіт і срібло */
 :root[data-theme="graphite"] {
@@ -23,7 +46,7 @@
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { margin:0; color:var(--text); background:var(--bg); font:400 16px/1.65 Georgia, "Times New Roman", serif; }
+body { margin:0; color:var(--text); background:var(--bg); font:400 16px/1.65 var(--font) }
 button { font:inherit; }
 img { display:block; max-width:100%; }
 .container { width:min(calc(100% - 2 * var(--gutter)), var(--max)); margin:auto; }
@@ -72,10 +95,10 @@ img { display:block; max-width:100%; }
   -webkit-mask-composite: source-in;
 }
 
-.eyebrow { margin:0 0 .75rem; color:var(--accent); font:600 .72rem/1.2 Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+.eyebrow { margin:0 0 .75rem; color:var(--accent); font:600 .72rem/1.2 var(--font); letter-spacing:.14em; text-transform:uppercase; }
 .hero__details { max-width:650px; }
-.hero__rank  { margin:1.2rem 0 0; font:400 1rem/1.5 var(--sans, system-ui, sans-serif); color:var(--muted); }
-.hero__dates { margin:.5rem 0 0; font:500 1.15rem/1.4 system-ui, sans-serif; letter-spacing:.04em; color:var(--text); }
+.hero__rank  { margin:1.2rem 0 0; font:400 1rem/1.5 var(--font); color:var(--muted); }
+.hero__dates { margin:.5rem 0 0; font:500 1.15rem/1.4 var(--font); letter-spacing:.04em; color:var(--text); }
 h1,h2 { margin:0; font-weight:400; line-height:1.04; }
 h1 { font-size:clamp(2.6rem,6vw,4.8rem); letter-spacing:-.03em; line-height:1.05; }
 h2 { font-size:clamp(2rem,4vw,3.2rem); }
@@ -90,10 +113,10 @@ blockquote { margin:2rem 0 0; padding-left:1rem; border-left:1px solid var(--acc
 .awards li { display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line); }
 .award-mark { color:var(--accent); font-size:1.3rem; }
 .awards strong,.awards small { display:block; }
-.awards small { color:var(--muted); font:400 .82rem Arial,sans-serif; margin-top:.2rem; }
+.awards small { color:var(--muted); font:400 .82rem var(--font); margin-top:.2rem; }
 .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(.5rem, 1.1vw, 1rem); }
 .section-heading { display:flex; justify-content:space-between; gap:2rem; align-items:end; margin-bottom:clamp(1.5rem, 2.5vw, 2rem); }
-.gallery-note { max-width:250px; margin:0; color:var(--muted); font:400 .85rem/1.5 Arial,sans-serif; }
+.gallery-note { max-width:250px; margin:0; color:var(--muted); font:400 .85rem/1.5 var(--font); }
 .gallery__item { min-height:220px; border:0; padding:0; overflow:hidden; background:var(--surface); cursor:zoom-in; }
 .gallery__item--wide { grid-column:span 2; }
 .gallery__item img { height:100%; width:100%; object-fit:cover; transition:transform .35s ease, filter .35s ease; }
@@ -101,12 +124,13 @@ blockquote { margin:2rem 0 0; padding-left:1rem; border-left:1px solid var(--acc
 .gallery__item:focus-visible,.button:focus-visible,.lightbox__close:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .footer { border-top:1px solid var(--line); padding:clamp(3rem, 4.5vw, 4rem) 0; }
 .footer__inner { display:grid; grid-template-columns:auto 1fr auto; gap:1rem; align-items:center; }
-.footer__memory { margin:0; font-size:1.12rem; }.footer__note { margin:.1rem 0 0; color:var(--muted); font:.78rem Arial,sans-serif; }
+.footer__memory { margin:0; font-size:1.12rem; }.footer__note { margin:.1rem 0 0; color:var(--muted); font:.78rem var(--font); }
 .footer__actions { position:relative; display:flex; gap:.5rem; flex-wrap:wrap; justify-content:end; }
-.button { padding:.65rem .8rem; border:1px solid var(--line); border-radius:0; background:transparent; color:var(--text); cursor:pointer; font:500 .77rem Arial,sans-serif; }
-.button:hover { border-color:var(--accent); color:var(--accent); }.status { position:absolute; top:100%; right:0; min-width:max-content; margin:.35rem 0 0; color:var(--accent); font:.75rem Arial,sans-serif; }
+.button { padding:.65rem .8rem; border:1px solid var(--line); border-radius:0; background:transparent; color:var(--text); cursor:pointer; font:500 .77rem var(--font); }
+.button:hover { border-color:var(--accent); color:var(--accent); }.status { position:absolute; top:100%; right:0; min-width:max-content; margin:.35rem 0 0; color:var(--accent); font:.75rem var(--font); }
 .lightbox { width:100%; max-width:none; height:100%; max-height:none; padding:clamp(1.5rem,5vw,4rem); border:0; background: color-mix(in srgb, var(--bg) 96%, transparent); color:var(--text); }
-.lightbox::backdrop { background:rgba(0,0,0,.75); }.lightbox[open] { display:grid; place-items:center; gap:1rem; }
+.lightbox::backdrop { background:rgba(0,0,0,.75); }.lightbox[open] { display:grid; place-items:center; gap:1rem; overscroll-behavior:contain; }
+html:has(.lightbox[open]) { overflow:hidden; scrollbar-gutter:stable; }  /* блокує скрол сторінки під відкритим фото */
 .lightbox img { max-height:calc(100svh - 9rem); max-width:min(100%,1200px); object-fit:contain; }.lightbox__caption { margin:0; color:var(--muted); }
 .lightbox__close { position:fixed; top:1rem; right:1.25rem; width:2.5rem; height:2.5rem; border:1px solid var(--line); background:var(--surface); color:var(--text); font-size:2rem; line-height:1; cursor:pointer; }
 @media (max-width:700px) {
@@ -126,7 +150,7 @@ blockquote { margin:2rem 0 0; padding-left:1rem; border-left:1px solid var(--acc
 .hero__unit {
   margin: 0 0 .4rem;
   color: var(--accent);
-  font: 500 .82rem/1.4 Arial, sans-serif;
+  font: 500 .82rem/1.4 var(--font);
   letter-spacing: .08em;
   text-transform: uppercase;
 }
