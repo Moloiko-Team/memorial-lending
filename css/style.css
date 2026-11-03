@@ -52,53 +52,91 @@ img { display:block; max-width:100%; }
 .container { width:min(calc(100% - 2 * var(--gutter)), var(--max)); margin:auto; }
 .skip-link { position:fixed; left:1rem; top:-4rem; z-index:20; padding:.6rem .9rem; background:var(--text); color:var(--bg); border-radius:.2rem; }
 .skip-link:focus { top:1rem; }
-.hero { position:relative; display:grid; overflow:hidden; background:var(--bg); }
-.hero__overlay { position:absolute; inset:0; z-index:1; background:
-  linear-gradient(90deg,
-    color-mix(in srgb, var(--bg) 95%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 63%, transparent) 53%,
-    color-mix(in srgb, var(--bg) 15%, transparent) 100%),
-  linear-gradient(0deg, color-mix(in srgb, var(--bg) 90%, transparent), transparent 40%); }
-.hero__content { 
-  position: relative; 
-  z-index: 2; 
-  min-height: 100svh; 
-  padding-block: clamp(4.5rem, 7vw, 6rem); 
-  display: flex; 
-  flex-direction: column; 
-  justify-content: end; 
-  
-  /* ПРИВ'ЯЗКА ДО КОНТЕЙНЕРА: додаємо стабільне обмеження ширини */
-  width: min(calc(100% - 2 * var(--gutter)), var(--max)); 
-  margin: auto; 
+/* HERO — DESKTOP */
+.hero {
+  position: relative;
+  height: min(100vh, 900px);
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--bg);
 }
-.hero__portrait { 
-  position: absolute; 
-  z-index: -1; 
-  top: 0; /* притиснуте донизу, до тексту; зайвий простір — зверху */
-  
-  /* Праве ребро фото = праве ребро контейнера (як у галереї та нагород) */
+
+.hero__photo {
+  position: absolute;
+  top: 0;
   right: 0;
-  
-  /* Половина контейнера; висота за пропорцією фото 4:5, але не вища за екран */
-  width: 50%; 
-  height: auto; /* інакше спрацьовує атрибут height="900" з HTML */
-  aspect-ratio: 4 / 5;
-  max-height: 100%;
-  object-fit: cover; 
-  object-position: center top; 
-  opacity: .88; 
-  mask-image:
-    linear-gradient(90deg, transparent 0%, #000 20%),
-    linear-gradient(180deg, #000 70%, transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
+  bottom: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 12%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      var(--bg) 42%,
+      rgb(18 19 15 / 0.85) 50%,
+      rgb(18 19 15 / 0.45) 58%,
+      rgb(18 19 15 / 0.12) 66%,
+      rgb(18 19 15 / 0) 74%
+    ),
+    linear-gradient(
+      to top,
+      var(--bg) 0%,
+      rgb(18 19 15 / 0.6) 14%,
+      rgb(18 19 15 / 0) 32%
+    );
+}
+
+.hero__text {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  bottom: 7%;
+  max-width: 48%;
+}
+
+.hero__eyebrow {
+  margin-bottom: 14px;
+  color: var(--gold, #c9a75a);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.hero h1 {
+  margin-bottom: 20px;
+  font-size: clamp(36px, 5.6vw, 88px);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+.hero__meta {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+.hero__dates {
+  margin: 4px 0;
+  font-size: clamp(15px, 1.3vw, 20px);
+}
+
+.hero blockquote {
+  margin: 24px 0 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--gold, #c9a75a);
+  font-size: clamp(15px, 1.4vw, 22px);
+  font-style: italic;
 }
 
 .eyebrow { margin:0 0 .75rem; color:var(--accent); font:600 .72rem/1.2 var(--font); letter-spacing:.14em; text-transform:uppercase; }
-.hero__details { max-width:650px; }
-.hero__rank  { margin:1.2rem 0 0; font:400 1rem/1.5 var(--font); color:var(--muted); }
-.hero__dates { margin:.5rem 0 0; font:500 1.15rem/1.4 var(--font); letter-spacing:.04em; color:var(--text); }
 h1,h2 { margin:0; font-weight:400; line-height:1.04; }
 h1 { font-size:clamp(2.6rem,6vw,4.8rem); letter-spacing:-.03em; line-height:1.05; }
 h2 { font-size:clamp(2rem,4vw,3.2rem); }
@@ -134,16 +172,6 @@ html:has(.lightbox[open]) { overflow:hidden; scrollbar-gutter:stable; }  /* бл
 .lightbox img { max-height:calc(100svh - 9rem); max-width:min(100%,1200px); object-fit:contain; }.lightbox__caption { margin:0; color:var(--muted); }
 .lightbox__close { position:fixed; top:1rem; right:1.25rem; width:2.5rem; height:2.5rem; border:1px solid var(--line); background:var(--surface); color:var(--text); font-size:2rem; line-height:1; cursor:pointer; }
 @media (max-width:700px) {
-    .hero__portrait { 
-        top: 0;
-        right: calc(-1 * var(--gutter));
-        width: 100vw; 
-        max-width: none; /* інакше img { max-width:100% } обрізає ширину до контейнера */
-        height: 100%;
-        aspect-ratio: auto;
-        mask-image: linear-gradient(180deg, #000 70%, transparent 100%); /* на мобайлі лише нижнє розмиття */
-        opacity: .35; /* зменшуємо яскравість, щоб текст добре читався на мобільних */
-    } 
     .content-grid { grid-template-columns:1fr; gap:1.5rem; }.section-heading { display:block; }.gallery-note { margin-top:.5rem; }.gallery { grid-template-columns:repeat(2,1fr); }.gallery__item { min-height:170px; }.footer__inner { grid-template-columns:auto 1fr; }.footer__actions { grid-column:1 / -1; justify-content:start; }.status { left:0; right:auto; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.gallery__item img { transition:none; } }
 
@@ -231,22 +259,44 @@ h1, h2, blockquote { text-wrap: balance; }
 .reveal.is-visible { opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } }
 
-@media (min-width:701px) {
-  .hero__content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;   /* текст | фото */
-    grid-template-rows: 1fr auto;     /* вільне місце | текст */
+
+/* HERO — MOBILE */
+@media (max-width: 760px) {
+  .hero {
+    height: auto;
     min-height: 0;
-    padding-block: 0;
-    margin: 0 auto;
-    align-self: start;                /* блок починається від верху екрана */
   }
-  .hero__content > .eyebrow { grid-column: 1; grid-row: 1; align-self: end; }
-  .hero__details { grid-column: 1; grid-row: 2; }
-  .hero__portrait {
-    position: relative; z-index: auto; top: auto; right: auto;
-    grid-column: 2; grid-row: 1 / span 2;
+
+  .hero__photo {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
     width: 100%;
-    max-height: 100svh;
+    height: 64vh;
+    object-position: 60% 15%;
+    mask-image: linear-gradient(
+      to bottom,
+      #000 55%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 55%,
+      transparent 100%
+    );
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero__text {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    max-width: none;
+    padding: 0 6% 12%;
+    margin-top: -16vh;
   }
 }
