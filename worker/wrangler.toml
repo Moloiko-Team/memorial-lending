@@ -1,0 +1,14 @@
+name = "memorial-candles"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Сховище лічильників. ID підставляється після `wrangler kv namespace create CANDLES`.
+[[kv_namespaces]]
+binding = "CANDLES"
+id = "f6ad19d547e341e2b7525d1d0e1c6cae"
+
+[vars]
+# Домени, з яких дозволено звертатися до API (через кому, без пробілів). "*" тільки для локальних тестів.
+ALLOWED_ORIGINS = "https://oleksii-moloiko.github.io"
+# Скільки годин один відвідувач не може повторно запалити свічку на тій самій сторінці.
+COOLDOWN_HOURS = "24"
