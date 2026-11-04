@@ -1,2 +1,6 @@
 assets/gallery/*.png
 .DS_Store
+
+# Cloudflare Worker: локальний стан і залежності
+worker/.wrangler/
+worker/node_modules/

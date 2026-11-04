@@ -7,7 +7,8 @@
 ```
 index.html                  Розмітка і весь текст сторінки
 css/style.css               Адаптивне оформлення, підключення шрифтів
-js/main.js                  Lightbox, поширення й копіювання посилання, анімація появи
+js/main.js                  Lightbox, поширення й копіювання посилання, анімація появи, нові блоки
+worker/                     Cloudflare Worker для лічильника свічок (див. worker/README.md)
 assets/hero-soldier.webp    Портрет у шапці
 assets/gallery/             Фото галереї (photo1–photo6.webp)
 assets/awards/              Зображення нагород (medal-1, medal-2.webp)

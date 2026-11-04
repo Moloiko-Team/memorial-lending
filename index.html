@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="uk" data-theme="olive">
+<html lang="uk" data-theme="graphite">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Сторінка пам’яті Героя України.">
-    <meta name="theme-color" content="#13150f">  <!-- = --bg палітри -->
+    <meta name="theme-color" content="#14161a">  <!-- = --bg палітри -->
     <title>Світла пам’ять — Понюшенко Сергій Артемович</title>
     <link rel="preload" href="assets/hero-soldier.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="stylesheet" href="css/style.css">
@@ -34,7 +34,7 @@
         </h1>
 
         <p class="hero__meta">
-          Полковник · 32-га ОМБр ім. князя Островського
+          Полковник · 72-гу бригаду ім. Чорних Запорожців
         </p>
 
         <p class="hero__dates">
@@ -62,7 +62,25 @@
         </div>
       </section>
 
-      <section class="section section--surface" id="service" aria-labelledby="service-title">
+      <section class="section section--surface" id="words" aria-labelledby="words-title">
+        <div class="container content-grid">
+          <div class="reveal">
+            <p class="eyebrow">Слова, які пам’ятають</p>
+            <h2 id="words-title">Його слова</h2>
+          </div>
+          <div class="reveal">
+            <ol class="words" data-words>
+              <li class="words__item"><button class="words__btn" type="button" aria-pressed="false">«Спершу люди, потім усе інше».<span class="words__who"><span>казав побратимам перед кожним виходом</span></span></button></li>
+              <li class="words__item"><button class="words__btn" type="button" aria-pressed="false">«Страшно всім. Сміливий той, хто все одно робить».<span class="words__who"><span>з розмови з молодими бійцями</span></span></button></li>
+              <li class="words__item"><button class="words__btn" type="button" aria-pressed="false">«Подзвони мамі. Просто так, без приводу».<span class="words__who"><span>нагадував щонеділі</span></span></button></li>
+              <li class="words__item"><button class="words__btn" type="button" aria-pressed="false">«Вдома чекають — значить, повернемось».<span class="words__who"><span>слова дружині перед ротацією</span></span></button></li>
+            </ol>
+            <p class="words__hint">Натисніть на фразу, щоб побачити деталі</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="service" aria-labelledby="service-title">
         <div class="container content-grid">
           <div class="reveal">
             <p class="eyebrow">Честь і відвага</p>
@@ -70,7 +88,7 @@
           </div>
           <div>
             <div class="prose reveal">
-              <p>Навесні 2022 року полковник Понюшенко разом із 72-ю бригадою імені Чорних Запорожців став на захист Києва. Він ухвалював рішення під вогнем, беріг своїх людей і завжди був поруч із ними — на позиціях, а не лише в штабі.</p>
+              <p>Навесні 2022 року полковник Понюшенко став на захист Києва. Він ухвалював рішення під вогнем, беріг своїх людей і завжди був поруч із ними — на позиціях, а не лише в штабі.</p>
               <p>Для молодих бійців Сергій Артемович був не лише командиром, а й наставником: учив воювати розважливо, підтримувати одне одного й не втрачати людяності. За особисту мужність і самовіддане виконання військового обов’язку його відзначено орденом «За мужність» III ступеня.</p>
             </div>
             <ul class="awards reveal" aria-label="Нагороди та відзнаки">
@@ -93,7 +111,7 @@
         </div>
       </section>
 
-      <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <section class="section section--surface" id="gallery" aria-labelledby="gallery-title">
         <div class="container">
           <div class="section-heading reveal">
             <div>
@@ -113,6 +131,45 @@
           </div>
         </div>
       </section>
+
+      <section class="section" id="candle" aria-labelledby="candle-title">
+        <div class="container candle reveal" data-candle data-slug="ponyushenko-serhii" data-candle-endpoint="https://memorial-candles.oleksiimoloiko.workers.dev">
+          <p class="eyebrow">Вшануйте пам’ять</p>
+          <h2 id="candle-title">Запаліть свічку</h2>
+          <svg viewBox="0 0 42 62" aria-hidden="true">
+            <path class="flame" d="M21 2C21 2 27 8 27 14C27 20 21 24 21 24C21 24 15 20 15 14C15 8 21 2 21 2Z" fill="var(--accent)"/>
+            <rect class="candle-body" x="16" y="26" width="10" height="30" rx="2" fill="var(--text)"/>
+            <ellipse cx="21" cy="58" rx="16" ry="4" fill="var(--line)"/>
+          </svg>
+          <p class="counter" data-count>—</p>
+          <p class="counter-label">людей запалили свічку пам’яті</p>
+          <button class="btn btn--accent" type="button" data-light>Запалити свічку</button>
+          <p class="action-status" role="status" data-done></p>
+        </div>
+      </section>
+
+      <section class="section section--surface" id="resting-place" aria-labelledby="grave-title">
+        <div class="container content-grid">
+          <div class="reveal">
+            <p class="eyebrow">Щоб побути поруч</p>
+            <h2 id="grave-title">Місце поховання</h2>
+          </div>
+          <div class="grave reveal">
+            <dl>
+              <dt>Кладовище</dt><dd>Алея Героїв, Лісове кладовище</dd>
+              <dt>Адреса</dt><dd>м. Київ, вул. Лісове кладовище, 1</dd>
+              <dt>Ділянка</dt><dd>Сектор 12, ряд 3, місце 7</dd>
+              <dt>Години</dt><dd>щодня, 8:00–19:00</dd>
+            </dl>
+            <div class="grave__actions">
+              <a class="btn btn--accent" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4826,30.6532" target="_blank" rel="noopener">Прокласти маршрут ↗</a>
+              <button class="btn" type="button" data-copy-addr>Скопіювати адресу</button>
+              <p class="action-status" role="status" data-addr-status></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <footer class="footer">
