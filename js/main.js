@@ -6,7 +6,13 @@
   const status = document.querySelector('[data-status]');
   let triggerElement;
 
+  // Запам'ятовуємо, чим відкрили фото: мишею/тапом чи клавіатурою.
+  // Після Esc фокус повертається на кнопку фото (так треба для доступності),
+  // але для миші/тапу рамку й збільшення не показуємо.
+  let openedByPointer = false;
   document.querySelectorAll('[data-lightbox-src]').forEach((button) => {
+    button.addEventListener('pointerdown', () => { openedByPointer = true; });
+    button.addEventListener('keydown', () => { openedByPointer = false; });
     button.addEventListener('click', () => {
       triggerElement = button;
       lightboxImage.src = button.dataset.lightboxSrc;
@@ -17,17 +23,22 @@
     });
   });
 
-  const close = () => {
-    lightbox.close();
-    triggerElement?.focus();
+  const restoreFocus = () => {
+    if (!triggerElement) return;
+    if (openedByPointer) {
+      triggerElement.classList.add('is-pointer-focus');
+      triggerElement.addEventListener('blur', () => triggerElement.classList.remove('is-pointer-focus'), { once: true });
+    }
+    triggerElement.focus({ preventScroll: true });
   };
+  const close = () => lightbox.close();
   closeLightbox.addEventListener('click', close);
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) close();
   });
   lightbox.addEventListener('close', () => {
     lightboxImage.src = '';
-    triggerElement?.focus();
+    restoreFocus();
   });
 
   const setStatus = (message) => {

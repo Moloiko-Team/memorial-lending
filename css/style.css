@@ -44,6 +44,9 @@
   --wax:#e6dccb; --wax-stroke:#b3a68e;
 }
 * { box-sizing:border-box; }
+a, button, [role="button"], .gallery__item, .words__btn {
+  -webkit-tap-highlight-color: transparent;
+}
 html { scroll-behavior:smooth; }
 body { margin:0; color:var(--text); background:var(--bg); font:400 16px/1.65 var(--font) }
 button { font:inherit; }
@@ -159,6 +162,10 @@ blockquote { margin:2rem 0 0; padding-left:1rem; border-left:1px solid var(--acc
 .gallery__item img { height:100%; width:100%; object-fit:cover; transition:transform .35s ease, filter .35s ease; }
 .gallery__item:hover img,.gallery__item:focus-visible img { transform:scale(1.04); filter:brightness(1.12); }
 .gallery__item:focus-visible,.button:focus-visible,.lightbox__close:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+/* Фокус повернувся після закриття фото, відкритого мишею/тапом: без рамки й збільшення */
+.gallery__item.is-pointer-focus:focus-visible { outline:none; }
+.gallery__item.is-pointer-focus:focus-visible img { transform:none; filter:none; }
+a, button, [role="button"] { -webkit-tap-highlight-color: transparent; }
 .footer { border-top:1px solid var(--line); padding:clamp(3rem, 4.5vw, 4rem) 0; }
 .footer__inner { display:grid; grid-template-columns:auto 1fr auto; gap:1rem; align-items:center; }
 .footer__memory { margin:0; font-size:1.12rem; }.footer__note { margin:.1rem 0 0; color:var(--muted); font:.78rem var(--font); }
